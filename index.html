@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promotion Readiness Self-Audit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --yellow: #FDE047;
+    --blue: #2563EB;
+    --purple: #A385FF;
+    --black: #0A0A0A;
+    --gray: #6B7280;
+    --light: #F9FAFB;
+    --border: #E5E7EB;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    background: #fff;
+    color: var(--black);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .hero {
+    padding: 72px 40px 56px;
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .badge::before { content: '✦'; font-size: 9px; }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  h1 span { color: var(--blue); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--gray);
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  /* FORM CONTAINER */
+  .form-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 40px 100px;
+  }
+
+  /* IDENTITY BLOCK */
+  .identity-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+    background: var(--light);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1.5px solid var(--border);
+  }
+
+  .identity-block .full { grid-column: 1 / -1; }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .field-input {
+    width: 100%;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .field-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+
+  .field-input::placeholder { color: #C4C9D4; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 20px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+
+  .section:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 28px;
+    background: #fff;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .section-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .s1 .section-num { background: var(--yellow); color: var(--black); }
+  .s2 .section-num { background: var(--blue); color: #fff; }
+  .s3 .section-num { background: var(--purple); color: #fff; }
+  .s4 .section-num { background: var(--black); color: var(--yellow); }
+  .s5 .section-num { background: #F3F4F6; color: var(--black); border: 1.5px solid var(--border); }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--black);
+  }
+
+  .section-body {
+    padding: 24px 28px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* QUESTION */
+  .q { display: flex; flex-direction: column; gap: 10px; }
+
+  .q-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.5;
+  }
+
+  .q-label .q-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gray);
+    margin-right: 6px;
+  }
+
+  /* PILL CHOICES */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+    color: var(--black);
+    user-select: none;
+  }
+
+  .pill:hover { border-color: var(--blue); color: var(--blue); }
+  .pill.selected { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .pill.selected-yellow { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+  .pill.selected-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+  /* SLIDER */
+  .slider-wrap { display: flex; align-items: center; gap: 14px; }
+
+  input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 100px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1.5px var(--blue);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  .slider-val {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* CHECKBOX GROUP */
+  .check-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .check-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+    user-select: none;
+  }
+
+  .check-pill input { display: none; }
+  .check-pill .dot {
+    width: 14px; height: 14px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    transition: all 0.15s;
+  }
+
+  .check-pill.checked { background: var(--black); border-color: var(--black); color: #fff; }
+  .check-pill.checked .dot { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+
+  /* TEXTAREA */
+  textarea.field-input {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.6;
+  }
+
+  /* SUBMIT */
+  .submit-area {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-submit {
+    background: var(--black);
+    color: #fff;
+    border: none;
+    padding: 18px 48px;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .btn-submit:hover { background: var(--blue); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,0.25); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .btn-hint { font-size: 13px; color: var(--gray); }
+
+  /* RESULTS */
+  #results {
+    display: none;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 40px 100px;
+  }
+
+  .result-card {
+    background: var(--black);
+    color: #fff;
+    border-radius: 24px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(163,133,255,0.3), transparent 70%);
+  }
+
+  .result-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 12px;
+  }
+
+  .result-name {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .result-role { font-size: 15px; color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+
+  .score-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .score-big {
+    font-size: 80px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--yellow);
+  }
+
+  .score-meta { padding-bottom: 8px; }
+  .score-meta .out-of { font-size: 28px; font-weight: 300; color: rgba(255,255,255,0.3); }
+  .score-verdict {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 4px;
+  }
+
+  .score-bar-wrap { margin-bottom: 40px; }
+  .score-bar-bg {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--purple), var(--yellow));
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0%;
+  }
+
+  .breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .breakdown-item {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .breakdown-item .bi-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+  }
+
+  .breakdown-item .bi-val {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--yellow);
+  }
+
+  .breakdown-item .bi-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+
+  .gap-highlight {
+    background: rgba(163,133,255,0.15);
+    border: 1px solid rgba(163,133,255,0.3);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .gap-highlight .gh-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--purple); margin-bottom: 8px;
+  }
+
+  .gap-highlight .gh-text {
+    font-size: 15px; font-weight: 500; line-height: 1.5;
+  }
+
+  .day90 {
+    background: rgba(253,224,71,0.12);
+    border: 1px solid rgba(253,224,71,0.25);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+
+  .day90 .d-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--yellow); margin-bottom: 8px;
+  }
+
+  .day90 .d-text {
+    font-size: 15px; font-weight: 500; line-height: 1.5;
+    font-style: italic;
+  }
+
+  .btn-restart {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 32px;
+    transition: all 0.2s;
+  }
+
+  .btn-restart:hover { background: rgba(255,255,255,0.18); }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -10px;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 2px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--blue);
+    transition: width 0.3s;
+    z-index: 100;
+    border-radius: 0 100px 100px 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px 40px; }
+    .form-wrap, #results { padding: 0 20px 80px; }
+    .identity-block { grid-template-columns: 1fr; padding: 20px; }
+    .section-body { padding: 20px; }
+    .section-header { padding: 18px 20px; }
+    .breakdown { grid-template-columns: 1fr; }
+    .result-card { padding: 32px 24px; }
+    .score-big { font-size: 64px; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section { animation: fadeUp 0.4s ease both; }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+
+  @keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .result-card { animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+
+<!-- HEADER -->
+<div class="hero">
+  <div class="badge">Self-Audit Tool</div>
+  <h1>Promotion Readiness<br><span>Self-Audit</span></h1>
+  <p class="hero-sub">Five sections. Five minutes. A clear picture of where you stand — and what's actually standing between you and your next level.</p>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap" id="formWrap">
+
+  <!-- IDENTITY -->
+  <div class="identity-block" style="animation: fadeUp 0.4s ease both;">
+    <div>
+      <label class="field-label">Your Name</label>
+      <input class="field-input" id="f_name" type="text" placeholder="Alex Johnson">
+    </div>
+    <div>
+      <label class="field-label">Current Date</label>
+      <input class="field-input" id="f_date" type="date">
+    </div>
+    <div>
+      <label class="field-label">Current Role</label>
+      <input class="field-input" id="f_role" type="text" placeholder="Senior Product Manager">
+    </div>
+    <div>
+      <label class="field-label">Target Role / Next Level</label>
+      <input class="field-input" id="f_target" type="text" placeholder="Director of Product">
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Current Role Clarity</div>
+    </div>
+    <div class="section-body">
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">1.1</span>In one sentence, what is the main result you are hired to produce?</div>
+        <textarea class="field-input" id="q1" placeholder="e.g. I drive product adoption that converts free users into paying customers."></textarea>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">1.2</span>Can you describe your impact in at least one number or metric?</div>
+        <div class="pill-group" id="q2">
+          <div class="pill" data-val="Y" onclick="selectPill(this,'q2')">Yes</div>
+          <div class="pill" data-val="N" onclick="selectPill(this,'q2')">No</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">1.3</span>Does your manager know about this impact?</div>
+        <div class="pill-group" id="q3">
+          <div class="pill" data-val="Y" onclick="selectPill(this,'q3')">Yes</div>
+          <div class="pill" data-val="Partially" onclick="selectPill(this,'q3')">Partially</div>
+          <div class="pill" data-val="N" onclick="selectPill(this,'q3')">No</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Next Level Awareness</div>
+    </div>
+    <div class="section-body">
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">2.1</span>Do you know what skills/behaviors are required for your next level?</div>
+        <div class="pill-group" id="q4">
+          <div class="pill" data-val="Y" onclick="selectPill(this,'q4')">Yes</div>
+          <div class="pill" data-val="Somewhat" onclick="selectPill(this,'q4')">Somewhat</div>
+          <div class="pill" data-val="N" onclick="selectPill(this,'q4')">No</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">2.2</span>Have you read the job description for your target role?</div>
+        <div class="pill-group" id="q5">
+          <div class="pill" data-val="Y" onclick="selectPill(this,'q5')">Yes</div>
+          <div class="pill" data-val="N" onclick="selectPill(this,'q5')">No</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">2.3</span>Have you had a direct conversation with your manager about what promotion requires?</div>
+        <div class="pill-group" id="q6">
+          <div class="pill" data-val="Y" onclick="selectPill(this,'q6')">Yes</div>
+          <div class="pill" data-val="N" onclick="selectPill(this,'q6')">No</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Visibility Score</div>
+    </div>
+    <div class="section-body">
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">3.1</span>How visible is your work to decision-makers?</div>
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q7" oninput="updateSlider('q7','v7')">
+          <div class="slider-val" id="v7">5</div>
+        </div>
+        <div class="slider-labels"><span>1 — Invisible</span><span>10 — Everyone knows</span></div>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">3.2</span>Who in leadership knows your name and your work?</div>
+        <textarea class="field-input" id="q8" placeholder="e.g. VP of Engineering, CPO, Head of Design…"></textarea>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">3.3</span>When was the last time you proactively communicated a win upward?</div>
+        <div class="pill-group" id="q9">
+          <div class="pill" data-val="This week" onclick="selectPill(this,'q9')">This week</div>
+          <div class="pill" data-val="This month" onclick="selectPill(this,'q9')">This month</div>
+          <div class="pill" data-val="Last quarter" onclick="selectPill(this,'q9')">Last quarter</div>
+          <div class="pill" data-val="Can't remember" onclick="selectPill(this,'q9')">Can't remember</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">AI Fluency Baseline</div>
+    </div>
+    <div class="section-body">
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">4.1</span>How often do you currently use AI tools at work?</div>
+        <div class="pill-group" id="q10">
+          <div class="pill" data-val="Never" onclick="selectPill(this,'q10')">Never</div>
+          <div class="pill" data-val="Occasionally" onclick="selectPill(this,'q10')">Occasionally</div>
+          <div class="pill" data-val="Weekly" onclick="selectPill(this,'q10')">Weekly</div>
+          <div class="pill" data-val="Daily" onclick="selectPill(this,'q10')">Daily</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">4.2</span>Which AI tools have you tried?</div>
+        <input class="field-input" id="q11" type="text" placeholder="e.g. ChatGPT, Claude, Midjourney, Copilot…">
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">4.3</span>Rate your current AI fluency</div>
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q12" oninput="updateSlider('q12','v12')">
+          <div class="slider-val" id="v12">5</div>
+        </div>
+        <div class="slider-labels"><span>1 — Beginner</span><span>10 — Expert</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Promotion Readiness Gap</div>
+    </div>
+    <div class="section-body">
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">5.1</span>My biggest gap right now is:</div>
+        <div class="pill-group" id="q13">
+          <div class="pill" data-val="Output quality" onclick="selectPill(this,'q13')">Output quality</div>
+          <div class="pill" data-val="Output speed" onclick="selectPill(this,'q13')">Output speed</div>
+          <div class="pill" data-val="Visibility" onclick="selectPill(this,'q13')">Visibility</div>
+          <div class="pill" data-val="Communication" onclick="selectPill(this,'q13')">Communication</div>
+          <div class="pill" data-val="Knowing how to ask" onclick="selectPill(this,'q13')">Knowing how to ask</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">5.2</span>The one thing I want to be able to say on day 90 is: <em>"I finally…"</em></div>
+        <textarea class="field-input" id="q14" placeholder="e.g. have a clear promotion plan that my manager has signed off on."></textarea>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">5.3</span>Overall Readiness Score (self-assessed)</div>
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" id="q15" oninput="updateSlider('q15','v15')">
+          <div class="slider-val" id="v15">5</div>
+        </div>
+        <div class="slider-labels"><span>1 — Not ready</span><span>10 — Ready now</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area">
+    <button class="btn-submit" onclick="calculateResults()">
+      Calculate My Score
+      <span>→</span>
+    </button>
+    <div class="btn-hint">Takes about 5 seconds to calculate</div>
+  </div>
+
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="result-card">
+    <div class="result-label">Your Results</div>
+    <div class="result-name" id="r_name">–</div>
+    <div class="result-role" id="r_roles">–</div>
+
+    <div class="score-row">
+      <div class="score-big" id="r_score">–</div>
+      <div class="score-meta">
+        <div class="out-of">/ 10</div>
+        <div class="score-verdict" id="r_verdict">–</div>
+      </div>
+    </div>
+
+    <div class="score-bar-wrap">
+      <div class="score-bar-bg"><div class="score-bar-fill" id="scoreBar"></div></div>
+    </div>
+
+    <div class="breakdown" id="r_breakdown"></div>
+
+    <div class="gap-highlight">
+      <div class="gh-label">Primary Gap Identified</div>
+      <div class="gh-text" id="r_gap">–</div>
+    </div>
+
+    <div class="day90">
+      <div class="d-label">Your Day 90 Goal</div>
+      <div class="d-text" id="r_day90">–</div>
+    </div>
+
+    <button class="btn-restart" onclick="restart()">← Start Over</button>
+  </div>
+</div>
+
+<script>
+// STATE
+const pills = {};
+
+function selectPill(el, group) {
+  document.querySelectorAll(`#${group} .pill`).forEach(p => {
+    p.classList.remove('selected','selected-yellow','selected-purple');
+  });
+  el.classList.add('selected');
+  pills[group] = el.dataset.val;
+  updateProgress();
+}
+
+function updateSlider(id, valId) {
+  const v = document.getElementById(id).value;
+  document.getElementById(valId).textContent = v;
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = 15;
+  let done = 0;
+  // Text fields
+  ['q1','q8','q11','q14'].forEach(id => { if(document.getElementById(id).value.trim()) done++; });
+  // Pill groups
+  ['q2','q3','q4','q5','q6','q9','q10','q13'].forEach(g => { if(pills[g]) done++; });
+  // Sliders always count
+  done += 3;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// Listen to text inputs
+document.querySelectorAll('.field-input').forEach(el => {
+  el.addEventListener('input', updateProgress);
+});
+
+// CALCULATE
+function calculateResults() {
+  // Scores per section (0-10)
+  let s1=0, s2=0, s3=0, s4=0, s5=0;
+
+  // S1: Role Clarity
+  if(document.getElementById('q1').value.trim().length > 10) s1 += 3.5;
+  const q2 = pills['q2']; if(q2==='Y') s1+=3.5; else if(q2==='N') s1+=0;
+  const q3 = pills['q3'];
+  if(q3==='Y') s1+=3; else if(q3==='Partially') s1+=1.5;
+
+  // S2: Next Level Awareness
+  const q4 = pills['q4'];
+  if(q4==='Y') s2+=4; else if(q4==='Somewhat') s2+=2;
+  if(pills['q5']==='Y') s2+=3;
+  if(pills['q6']==='Y') s2+=3;
+
+  // S3: Visibility
+  const visScore = parseInt(document.getElementById('q7').value);
+  s3 += visScore * 0.5;
+  if(document.getElementById('q8').value.trim().length > 3) s3+=2;
+  const q9 = pills['q9'];
+  if(q9==='This week') s3+=3; else if(q9==='This month') s3+=2; else if(q9==='Last quarter') s3+=1;
+
+  // S4: AI Fluency
+  const q10 = pills['q10'];
+  if(q10==='Daily') s4+=4; else if(q10==='Weekly') s4+=3; else if(q10==='Occasionally') s4+=1.5;
+  if(document.getElementById('q11').value.trim().length>2) s4+=2;
+  const aiScore = parseInt(document.getElementById('q12').value);
+  s4 += aiScore * 0.4;
+
+  // S5: Readiness
+  if(pills['q13']) s5+=2;
+  if(document.getElementById('q14').value.trim().length>5) s5+=3;
+  const selfScore = parseInt(document.getElementById('q15').value);
+  s5 += selfScore * 0.5;
+
+  // Cap each at 10
+  s1 = Math.min(10, s1); s2 = Math.min(10, s2);
+  s3 = Math.min(10, s3); s4 = Math.min(10, s4); s5 = Math.min(10, s5);
+
+  const overall = Math.round(((s1+s2+s3+s4+s5)/5)*10)/10;
+
+  // VERDICTS
+  let verdict;
+  if(overall >= 8.5) verdict = 'Ready to push.';
+  else if(overall >= 7) verdict = 'Almost there.';
+  else if(overall >= 5) verdict = 'Good foundation.';
+  else if(overall >= 3) verdict = 'Room to grow.';
+  else verdict = 'Start building now.';
+
+  // Fill results
+  const name = document.getElementById('f_name').value || 'Anonymous';
+  const role = document.getElementById('f_role').value || '–';
+  const target = document.getElementById('f_target').value || '–';
+
+  document.getElementById('r_name').textContent = name;
+  document.getElementById('r_roles').textContent = `${role} → ${target}`;
+  document.getElementById('r_score').textContent = overall;
+  document.getElementById('r_verdict').textContent = verdict;
+
+  const sections = [
+    {label:'Role Clarity', val: s1, sub:'Section 1'},
+    {label:'Next Level Awareness', val: s2, sub:'Section 2'},
+    {label:'Visibility', val: s3, sub:'Section 3'},
+    {label:'AI Fluency', val: s4, sub:'Section 4'},
+    {label:'Gap Awareness', val: s5, sub:'Section 5'},
+  ];
+
+  const bd = document.getElementById('r_breakdown');
+  bd.innerHTML = sections.map(s => `
+    <div class="breakdown-item">
+      <div class="bi-label">${s.sub}</div>
+      <div class="bi-val">${Math.round(s.val*10)/10}<span style="font-size:13px;font-weight:400;color:rgba(255,255,255,0.4)">/10</span></div>
+      <div class="bi-sub">${s.label}</div>
+    </div>
+  `).join('');
+
+  const gap = pills['q13'] || 'Not specified';
+  document.getElementById('r_gap').textContent = `Your primary gap is: ${gap}. Focus your next 90 days here to see the most movement.`;
+
+  const day90 = document.getElementById('q14').value;
+  document.getElementById('r_day90').textContent = day90 ? `"I finally ${day90}"` : 'Complete the form to see your goal here.';
+
+  // Show results
+  document.getElementById('formWrap').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('progressBar').style.background = '#A385FF';
+
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  setTimeout(() => {
+    const pct = Math.min(100, overall * 10);
+    document.getElementById('scoreBar').style.width = pct + '%';
+  }, 200);
+
+  // Confetti
+  setTimeout(launchConfetti, 300);
+}
+
+// CONFETTI
+function launchConfetti() {
+  const colors = ['#FDE047','#2563EB','#A385FF','#ffffff','#0A0A0A'];
+  const shapes = ['square','circle','rect'];
+
+  for(let i=0; i<120; i++) {
+    setTimeout(() => {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      const shape = shapes[Math.floor(Math.random()*shapes.length)];
+      const size = Math.random()*8+5;
+
+      piece.style.cssText = `
+        left: ${Math.random()*100}vw;
+        width: ${size}px;
+        height: ${shape==='rect' ? size*0.4 : size}px;
+        background: ${color};
+        border-radius: ${shape==='circle' ? '50%' : shape==='rect' ? '1px' : '2px'};
+        transform: rotate(${Math.random()*360}deg);
+        animation: confettiFall ${Math.random()*2+1.5}s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+      `;
+
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 3500);
+    }, i*18);
+  }
+}
+
+// Inject confetti keyframes
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes confettiFall {
+    0% { top: -10px; opacity: 1; transform: rotate(0deg) translateX(0); }
+    100% { top: 110vh; opacity: 0; transform: rotate(${Math.random()*720}deg) translateX(${Math.random()*200-100}px); }
+  }
+`;
+document.head.appendChild(style);
+
+function restart() {
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('formWrap').style.display = 'block';
+  document.getElementById('progressBar').style.width = '0%';
+  document.getElementById('progressBar').style.background = '#2563EB';
+  document.getElementById('scoreBar').style.width = '0%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Set today's date
+document.getElementById('f_date').valueAsDate = new Date();
+</script>
+</body>
+</html>
